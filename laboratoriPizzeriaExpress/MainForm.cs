@@ -1,4 +1,4 @@
-﻿﻿/*
+﻿/*
  * Pizzería Campus Express - Gestión de pedidos con Queue y Stack
  * Compatible con SharpDevelop 4.4 / .NET Framework 2.0+
  */
@@ -14,7 +14,7 @@ namespace laboratoriPizzeriaCampusExpress
         // Colecciones principales: FIFO para pedidos, LIFO para bitácora
         private Queue<string> colaPedidos = new Queue<string>();
         private Stack<string> pilaBitacora = new Stack<string>();
-
+        private Queue<string> colaPremiun = new Queue<string>();
         public MainForm()
         {
             InitializeComponent();
@@ -27,14 +27,18 @@ namespace laboratoriPizzeriaCampusExpress
             string cliente = txtCliente.Text.Trim();
 
             // Validar entrada
+            if (string.IsNullOrEmpty(cliente))
+            {
+                lblEstado.Text = "⚠️ Por favor, ingrese el nombre del cliente.";
+                return;
+            }
             
-
             // Agregar a la cola
+            colaPedidos.Enqueue(cliente);
             
-
             // Registrar en la pila
+            pilaBitacora.Push(string.Format("PEDIDO:{0}", cliente));
             
-
             // Limpiar campo y actualizar
             txtCliente.Clear();
             lblEstado.Text = string.Format("✅ Pedido registrado para {0}", cliente);
@@ -51,7 +55,7 @@ namespace laboratoriPizzeriaCampusExpress
             }
 
             string cliente = colaPedidos.Dequeue();
-            pilaBitacora.Push(string.Format("ENTREGADO: {0}", cliente));
+            pilaBitacora.Push(string.Format("ENTREGADO:{0}", cliente));
             lblEstado.Text = string.Format("🍕 Pedido entregado a {0}", cliente);
             ActualizarUI();
         }
@@ -69,9 +73,12 @@ namespace laboratoriPizzeriaCampusExpress
 
             if (ultimaAccion.StartsWith("PEDIDO:"))
             {
-                // Extraer nombre del cliente
+                // Extraer nombre del cliente ("PEDIDO:Juan" -> "Juan")
+                string nombre = ultimaAccion.Substring(7);
                 
                 // Reconstruir cola excluyendo ese pedido
+                // Pasamos los elementos a un arreglo temporal para no romper la compatibilidad con .NET 2.0
+                string[] temporal = colaPedidos.ToArray();
                
                 colaPedidos.Clear();
                 foreach (string p in temporal)
@@ -83,9 +90,11 @@ namespace laboratoriPizzeriaCampusExpress
             }
             else if (ultimaAccion.StartsWith("ENTREGADO:"))
             {
-                // Extraer nombre del cliente
+                // Extraer nombre del cliente ("ENTREGADO:Juan" -> "Juan")
+                string nombre = ultimaAccion.Substring(10);
                
-                // Volver a encolar
+                // Volver a encolar (las entregas se cancelan devolviendo al cliente a la cola)
+                colaPedidos.Enqueue(nombre);
                
                 lblEstado.Text = string.Format("↩️ Se deshizo la entrega a {0}", nombre);
             }
@@ -128,6 +137,11 @@ namespace laboratoriPizzeriaCampusExpress
             // Actualizar contador
             lblContador.Text = string.Format("Pedidos: {0} | Bitácora: {1}",
                 colaPedidos.Count, pilaBitacora.Count);
+        }
+        
+        void PremiunClick(object sender, EventArgs e)
+        {
+        	
         }
     }
 }
