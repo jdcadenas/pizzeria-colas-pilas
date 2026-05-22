@@ -1,0 +1,11 @@
+Pregunta 1:  ¿Por qué un sistema de delivery usa Queue para los pedidos pero Stack para la bitácora? ¿Qué problema surgiría si invertimos las estructuras?
+		Porque el Queue es un comando para ir descartando pedidos en orden de llegada. Si entra primero, sale primero, y es mas eficiente a la hora de sacar pedidos. El queue ayuda  a  organizar y administrar mejor los pedidos en orden y sin que se pierdan. Si se cambiara, el primero en llegar es el último que come y viceversa.
+
+Pregunta 2: ¿Por qué es obligatorio verificar Count == 0 antes de Dequeue() o Pop()? ¿Qué ocurre en ejecución si se omite?
+		Básicamente es para ver si la caja está vacía. No puedes sacar una oren si no hay nada adentro, ni se puede borrar algo que no existe. Si no se hace el programa se vuelve loco y deja de funcionar.
+
+Pregunta 3: En el método Deshacer, ¿por qué es necesario analizar el texto con .StartsWith() antes de revertir? ¿Qué error lógico evitaría esto?
+		Porque en la bitacora guardamos el pedido y la entrega, y esas palabras son clave para saber que estamos haciendo. Si no existieran, el programa confundiría s logica y eliminaria pedidos sin entregar, clientes, etc. 
+
+Pregunta 4: ¿Qué ventaja tiene entregar mediante Fork + Pull Request en lugar de un archivo comprimido? ¿Cómo facilita la retoalimentación?
+		Ayuda a ver al profesor el paso a paso del código escrito, y confirma que efectivamente tu lo escribste manualmente. Es una gran ayuda y felicita el trabajo del profesor a la hora de ver el github.
