@@ -1,0 +1,12 @@
+Respuesta 1:
+Por qué se usan así: Los pedidos necesitan una cola (Queue) porque el primer cliente en comprar debe ser el primero en ser atendido
+
+Si se invierten:El último cliente en pedir comería primero
+Respuesta 2:
+Si se intenta usar Dequeue() o Pop() en una estructura que está vacía el programa no sabe qué sacar y lanza un error de ejecución
+
+Respuesta 3:
+Se necesita para leer el inicio del texto del comando guardado saber si el string empieza con AGREGAR o ELIMINAR y así identificar qué acción se hizo
+
+Respuesta 4:
+Con Git no arrastras archivos basura de la compilación y queda un registro exacto de qué líneas de código cambió cada quién
