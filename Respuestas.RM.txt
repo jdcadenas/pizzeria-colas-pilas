@@ -1,0 +1,13 @@
+1.¿Por qué un sistema de delivery usa Queue para los pedidos pero Stack para la bitácora? ¿Qué problema surgiría si invertimos las estructuras?
+R:Porque Queue funciona por orden de llegada y stack lo contrario, si se invierten mas bien se regresarian los pedidos
+
+2.¿Por qué es obligatorio verificar Count == 0 antes de Dequeue() o Pop()? ¿Qué ocurre en ejecución si se omite?
+R: Evita extraer de una ranura vacia
+
+3.En el método Deshacer, ¿por qué es necesario analizar el texto con .StartsWith() antes de revertir? ¿Qué error lógico evitaría esto?
+R: Idenrifica si fue un ingreso o despacho y evita corromper la informacion
+
+4.¿Qué ventaja tiene entregar mediante Fork + Pull Request en lugar de un archivo comprimido? ¿Cómo facilita la la retroalimentación?
+R: Puedes ver y agregar comentarios linea a linea en la pagina y facilita el llevar un mejor orden a la hora de trabajar
+
+Marlys Flores 32.026.297
