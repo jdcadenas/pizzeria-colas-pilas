@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
+
 namespace laboratoriPizzeriaCampusExpress
 {
     public partial class MainForm : Form
@@ -14,6 +15,7 @@ namespace laboratoriPizzeriaCampusExpress
         // Colecciones principales: FIFO para pedidos, LIFO para bitácora
         private Queue<string> colaPedidos = new Queue<string>();
         private Stack<string> pilaBitacora = new Stack<string>();
+        private Queue<string> colaPremium = new Queue<string>();
 
         public MainForm()
         {
@@ -32,7 +34,15 @@ namespace laboratoriPizzeriaCampusExpress
                 lblEstado.Text = string.Format("⚠️ Debe ingresar un nombre de cliente.");
                 return;
             }
-
+            if (cliente.StartsWith("Premium")) 
+            {
+            	colaPremium.Enqueue(cliente);
+            	pilaBitacora.Push(string.Format("PEDIDO: {0}", cliente));
+            	 txtCliente.Clear();
+            	lblEstado.Text = string.Format("✅ Pedido registrado para {0}", cliente);
+            	ActualizarUI();
+            }
+            else{
             // Agregar a la cola
             colaPedidos.Enqueue(cliente);
 
@@ -43,21 +53,34 @@ namespace laboratoriPizzeriaCampusExpress
             txtCliente.Clear();
             lblEstado.Text = string.Format("✅ Pedido registrado para {0}", cliente);
             ActualizarUI();
+            }
         }
 
         // PASO 2: Entregar pedido (FIFO salida)
         private void BtnEntregar_Click(object sender, EventArgs e)
         {
-            if (colaPedidos.Count == 0)
-            {
+        	if (colaPremium.Count == 0) 
+        	{
+        	     if (colaPedidos.Count == 0)
+        	{
                 lblEstado.Text = string.Format("❌ No hay pedidos pendientes.");
                 return;
-            }
+        	     }
 
             string cliente = colaPedidos.Dequeue();
             pilaBitacora.Push(string.Format("ENTREGADO: {0}", cliente));
             lblEstado.Text = string.Format("🍕 Pedido entregado a {0}", cliente);
             ActualizarUI();
+        	
+        	}
+        	     else {
+                string cliente = colaPremium.Dequeue();
+           	 	pilaBitacora.Push(string.Format("ENTREGADO: {0}", cliente));
+            	lblEstado.Text = string.Format("🍕 Pedido entregado a {0}", cliente);
+            	ActualizarUI();
+        	
+        	}
+            
         }
 
         // PASO 3: Deshacer última acción (LIFO + lógica de reversión)
@@ -133,5 +156,6 @@ namespace laboratoriPizzeriaCampusExpress
             lblContador.Text = string.Format("Pedidos: {0} | Bitácora: {1}",
                 colaPedidos.Count, pilaBitacora.Count);
         }
+        
     }
 }
