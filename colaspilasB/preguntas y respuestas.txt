@@ -1,0 +1,16 @@
+¿Por qué un sistema de delivery usa Queue para los pedidos pero Stack para la bitácora? ¿Qué problema surgiría si invertimos las estructuras?
+
+R: queue para el delivery porque el primero que pide come primero, stack para la bitácora para ver lo último que pasó arriba, pero si lo inviertes, el último cliente come de primero y el historial se lee al revés.
+
+¿Por qué es obligatorio verificar Count == 0 antes de Dequeue() o Pop()? ¿Qué ocurre en ejecución si se omite?
+
+R:
+si usas dequeue() o pop() con la estructura vacía, el programa explota con un InvalidOperationException de por medio, usar el Count nos evita que se caiga la app
+
+En el método Deshacer, ¿por qué es necesario analizar el texto con .StartsWith() antes de revertir? ¿Qué error lógico evitaría esto?
+
+R: para asegurar que la última acción coincide con el comando que vas a revertir, al no validar, deshaces a ciegas y corrompes el texto
+
+¿Qué ventaja tiene entregar mediante Fork + Pull Request en lugar de un archivo comprimido? ¿Cómo facilita la la retroalimentación?
+
+R: en github te revisan y comentan el código línea por línea sin descargar nada, en cambio el .zip es viejo y obliga a bajar, descomprimir y adivinar los cambios, no es conveniente para el educador ya que tiene que hacer un analisis linea por linea
