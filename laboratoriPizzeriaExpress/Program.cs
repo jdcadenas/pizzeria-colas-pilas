@@ -8,8 +8,9 @@
  */
 using System;
 using System.Windows.Forms;
+using laboratoriPizzeriaCampusExpress;
 
-namespace laboratoriPizzeriaExpress
+namespace laboratoriPizzeriaCampusExpress
 {
 	/// <summary>
 	/// Class with program entry point.

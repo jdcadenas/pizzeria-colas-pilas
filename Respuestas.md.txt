@@ -1,0 +1,11 @@
+1. ¿Por qué un sistema de delivery usa Queue para los pedidos pero Stack para la bitácora? ¿Qué problema surgiría si invertimos las estructuras?
+R= Porque su funcionamiento cumple con todo lo que una tienda debe tener, el Queue ordena los pedidos por orden de llegada en la fila de los pedidos ya que el primero que pide es el primero que debe recibir su comida y Stack por que si el sistema falla necesitas ver el ultimo error que paso, y en caso de que fuera al contrario si se usara el stack en los pedidos el ultimo cliente en pedir comeria primero y se usara Queue en la bitacora tendria que revisar miles de registros viejos antes de encontrar la falla de ahora.
+
+2. ¿Por qué es obligatorio verificar Count == 0 antes de Dequeue() o Pop()? ¿Qué ocurre en ejecución si se omite?
+R=Es obligatorio porque no se puede sacar algo de donde no hay nada, si el Count es cero significa que la estructura esta vacia si se intenta usar Dequeue() o un pop() en esa situacion el programa no sabra que devolver y se rompera inmediatamente en tiempo de ejecucion
+
+3. En el método Deshacer, ¿por qué es necesario analizar el texto con .StartsWith() antes de revertir? ¿Qué error lógico evitaría esto?
+R=Es necesario para confirmar que el texto sigue en el estado esperado antes de modificarlo, ya que si el usuario modifico manualmente antes de presionar deshacer el metodo lo intentaria borrar ciegamente una cantidad de caracteres fija y al no verificar con StartsWith terminaria borrando el texto real del usuario destruyendo su informacion por accidente
+
+4. ¿Qué ventaja tiene entregar mediante Fork + Pull Request en lugar de un archivo comprimido? ¿Cómo facilita la la retroalimentación?
+R=La ventaja es que se ve el paso a paso de los cambios no solo el resultado final y solo se sube el codigo sin archivos basura, Y facilita la retroalimentacion porque quien revisa puede dejar notas directamente sobre la linea de codigo que tiene el error.
