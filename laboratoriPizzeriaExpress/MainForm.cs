@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using System.Collections;
 
 namespace laboratoriPizzeriaCampusExpress
 {
@@ -14,6 +15,8 @@ namespace laboratoriPizzeriaCampusExpress
         // Colecciones principales: FIFO para pedidos, LIFO para bitácora
         private Queue<string> colaPedidos = new Queue<string>();
         private Stack<string> pilaBitacora = new Stack<string>();
+        private Queue<string> ColaPremium = new Queue<string>();
+        public string nombre;
 
         public MainForm()
         {
@@ -25,14 +28,23 @@ namespace laboratoriPizzeriaCampusExpress
         private void BtnNuevoPedido_Click(object sender, EventArgs e)
         {
             string cliente = txtCliente.Text.Trim();
-
-            // Validar entrada
             
+            // Validar entrada
+            if (txtCliente = 0)
+            {
+                lblEstado.Text = string.Format("El listado se encuentra vacío.", cliente);
+                return;+
+            }
 
             // Agregar a la cola
+ 
+            colaPedidos.Enqueue("Alberto");
+            colaPedidos.Enqueue(" ");
             
-
+            
             // Registrar en la pila
+            
+            pilaBitacora.Push(string.Format("PEDIDO: {0}", cliente));
             
 
             // Limpiar campo y actualizar
@@ -70,6 +82,8 @@ namespace laboratoriPizzeriaCampusExpress
             if (ultimaAccion.StartsWith("PEDIDO:"))
             {
                 // Extraer nombre del cliente
+               
+                
                 
                 // Reconstruir cola excluyendo ese pedido
                
@@ -84,6 +98,9 @@ namespace laboratoriPizzeriaCampusExpress
             else if (ultimaAccion.StartsWith("ENTREGADO:"))
             {
                 // Extraer nombre del cliente
+                
+                colaPedidos.Replace("ENTREGADO: ", "");
+                colaPedidos.Enqueue("");
                
                 // Volver a encolar
                
@@ -128,6 +145,19 @@ namespace laboratoriPizzeriaCampusExpress
             // Actualizar contador
             lblContador.Text = string.Format("Pedidos: {0} | Bitácora: {1}",
                 colaPedidos.Count, pilaBitacora.Count);
+        }
+        
+        void UserPremiumCheckedChanged(object sender, System.EventArgs e)
+        {
+        	if(ColaPremium != null)
+        	{
+        		lblEstado.Text = string.Format("Este es un cliente premium");
+                return;
+        	}
+        		
+        	ColaPremium.Enqueue("");
+        	ColaPremium.Enqueue("");
+        	
         }
     }
 }
