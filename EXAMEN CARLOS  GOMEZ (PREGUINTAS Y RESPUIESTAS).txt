@@ -1,0 +1,16 @@
+1. ¿Por qué un sistema de delivery usa Queue para los pedidos pero Stack para la bitácora? ¿Qué problema surgiría si invertimos las estructuras?
+
+- Los pedidos necesitan una Queue porque el primero debe recibir su pizza (atención por orden de llegada). Si se usara un Stack (pila) ahí, el último que compra comería de primero.
+
+- La bitácora usa un Stack por el botón de "Deshacer"
+
+2. ¿Por qué es obligatorio verificar Count == 0 antes de Dequeue() o Pop()? ¿Qué ocurre en ejecución si se omite?
+- Si la cola o la pila están y se hace un .Dequeue() o un .Pop(), se cierra el programa
+
+3. En el método Deshacer, ¿por qué es necesario analizar el texto con .StartsWith() antes de revertir? ¿Qué error lógico evitaría esto?
+- Como en la misma pila se esta colocando tanto los pedidos nuevos como las entregas, se necesita saber cual.
+
+4. ¿Qué ventaja tiene entregar mediante Fork + Pull Request en lugar de un archivo comprimido? ¿Cómo facilita la la retroalimentación?	
+- Mandar un .zip es mas sencillo. Se suele mandar las carpetas bin y obj que no vamos a utilizar.
+
+- Con el Fork y Pull Request, se puede ver qué líneas se cambiaron, que se borro y que se agrego, sin tener que descargar el proyecto.
