@@ -7,13 +7,14 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
-namespace laboratoriPizzeriaCampusExpress
+namespace laboratoriPizzeriaExpress
 {
     public partial class MainForm : Form
     {
         // Colecciones principales: FIFO para pedidos, LIFO para bitácora
         private Queue<string> colaPedidos = new Queue<string>();
         private Stack<string> pilaBitacora = new Stack<string>();
+        private Queue<string> colaPremium = new Queue<string>(); //cola premiun
 
         public MainForm()
         {
@@ -27,13 +28,17 @@ namespace laboratoriPizzeriaCampusExpress
             string cliente = txtCliente.Text.Trim();
 
             // Validar entrada
-            
+            if (string.IsNullOrEmpty(cliente))
+            {
+                lblEstado.Text = string.Format(" El nombre del cliente no puede estar vacío.");
+                return;
+            }
 
             // Agregar a la cola
-            
+            colaPedidos.Enqueue(cliente);
 
             // Registrar en la pila
-            
+            pilaBitacora.Push(string.Format("PEDIDO:{0}", cliente));
 
             // Limpiar campo y actualizar
             txtCliente.Clear();
@@ -44,6 +49,16 @@ namespace laboratoriPizzeriaCampusExpress
         // PASO 2: Entregar pedido (FIFO salida)
         private void BtnEntregar_Click(object sender, EventArgs e)
         {
+        	if (colaPremium.Count > 0)
+            {
+        string clienteVIP = colaPremium.Dequeue();
+        // Nota: Le ponemos un prefijo distinto para que Deshacer sepa que era VIP
+        pilaBitacora.Push(string.Format("ENTREGADO_PREMIUM:{0}", clienteVIP)); 
+        lblEstado.Text = string.Format("⭐ Pedido VIP entregado a {0}", clienteVIP);
+        ActualizarUI();
+        return; 
+          }
+        	
             if (colaPedidos.Count == 0)
             {
                 lblEstado.Text = string.Format("❌ No hay pedidos pendientes.");
@@ -66,12 +81,15 @@ namespace laboratoriPizzeriaCampusExpress
             }
 
             string ultimaAccion = pilaBitacora.Pop();
+            
+            string nombre = "";
 
             if (ultimaAccion.StartsWith("PEDIDO:"))
             {
                 // Extraer nombre del cliente
-                
+                nombre = ultimaAccion.Substring("PEDIDO:".Length);
                 // Reconstruir cola excluyendo ese pedido
+               string[] temporal = colaPedidos.ToArray();
                
                 colaPedidos.Clear();
                 foreach (string p in temporal)
@@ -84,8 +102,10 @@ namespace laboratoriPizzeriaCampusExpress
             else if (ultimaAccion.StartsWith("ENTREGADO:"))
             {
                 // Extraer nombre del cliente
+               nombre = ultimaAccion.Substring("ENTREGADO:".Length);
                
                 // Volver a encolar
+               colaPedidos.Enqueue(nombre);
                
                 lblEstado.Text = string.Format("↩️ Se deshizo la entrega a {0}", nombre);
             }
@@ -116,7 +136,7 @@ namespace laboratoriPizzeriaCampusExpress
             // Mostrar cola de pedidos
             foreach (string p in colaPedidos)
                 lstPedidos.Items.Add(p);
-            if (colaPedidos.Count == 0)
+            if (colaPedidos.Count == 0 && colaPremium.Count == 0)
                 lstPedidos.Items.Add("(Sin pedidos pendientes)");
 
             // Mostrar bitácora (pila)
@@ -126,8 +146,25 @@ namespace laboratoriPizzeriaCampusExpress
                 lstBitacora.Items.Add("(Sin acciones registradas)");
 
             // Actualizar contador
+            int totalPedidos = colaPedidos.Count + colaPremium.Count;
             lblContador.Text = string.Format("Pedidos: {0} | Bitácora: {1}",
                 colaPedidos.Count, pilaBitacora.Count);
+        }
+        
+        void BtnPremiumClick(object sender, EventArgs e)
+        {
+        	string cliente = txtCliente.Text.Trim();
+        	if (string.IsNullOrEmpty(cliente))
+            {
+                lblEstado.Text = string.Format(" El nombre del cliente no puede estar vacío.");
+                return;
+            }
+        	colaPremium.Enqueue(cliente);
+        	pilaBitacora.Push(string.Format("PEDIDO_PREMIUM:{0}", cliente));
+        	
+        	lblEstado.Text = string.Format(" Pedido VIP registrado para {0}", cliente);
+            txtCliente.Clear();
+            ActualizarUI();
         }
     }
 }
