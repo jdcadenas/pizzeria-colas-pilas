@@ -85,9 +85,24 @@
 
 ## ❓ 5. Preguntas de Comprensión (Para reflexionar y responder en el PR)
 1. ¿Por qué un sistema de delivery usa `Queue` para los pedidos pero `Stack` para la bitácora? ¿Qué problema operativo surgiría si invertimos las estructuras?
+
+Para la fila de pedidos se usa Queue porque como dice en el material guía para estidantes se atienden por orden de llegada, mientras que el Stack se usa en la bitácora 	de acciones porque el último click es el primero que se revierte. Si se invirtieran, se atendería al último cliente primero y ya no estaría el primer registro del día.
+
 2. ¿Por qué es obligatorio verificar `Count == 0` antes de `Dequeue()` o `Pop()`? ¿Qué ocurre en ejecución si se omite esta validación?
+
+Antes del Dequeue():
+	Porque muestra la advertencia y retorna antes de extraer los datos con la cola.
+
+	Antes del Pop():
+	Porque Informa y retorna antes de la extracción con la pila.
+
 3. En el método `Deshacer`, ¿por qué es necesario analizar el texto con `.StartsWith()` antes de revertir? ¿Qué error de estado evitaría esto?
+
+Es necesario analizar el texto con .StartsWith() para saber qué revertir en específico, de lo contrario podría dar un error porque no se le está específicando qué 	revertir.
+
 4. ¿Qué ventaja tiene entregar mediante Fork + Pull Request en lugar de un archivo comprimido? ¿Cómo facilita la evaluación, la trazabilidad y la retroalimentación?
+
+Ambos son funcionales, el ZIP es como una especie de caja donde puedo guardar objetos ( en este caso los archivos de la actividad realizada en clases ) y enviarla para 	entregar, la desventaja de esto es que no es muy versatil para el profesor o profesora el proceso de tener que descargar el archivo, descomprimirlo y revisar todas las 	carpetas. en cambio al hacer un fork estamos creando una copia en nuestra cuenta git hub del repositorio del profesor, lo que nos permite subir las actividades 	realizadas directamente sin tener que comprimir un archivo y el profesor solo revisaría mas comodamente el fork desde github sin tener que hacer todo el procedimiento 	que se hace con los archivos comprimidos.
 
 ---
 
