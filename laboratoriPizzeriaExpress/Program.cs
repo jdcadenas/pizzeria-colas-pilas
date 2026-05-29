@@ -8,6 +8,8 @@
  */
 using System;
 using System.Windows.Forms;
+using laboratoriPizzeriaExpress;
+using laboratoriPizzeriaCampusExpress; 
 
 namespace laboratoriPizzeriaExpress
 {
@@ -24,7 +26,7 @@ namespace laboratoriPizzeriaExpress
 		{
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);
-			Application.Run(new MainForm());
+			Application.Run(new Pizza());
 		}
 		
 	}

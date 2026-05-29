@@ -9,13 +9,15 @@ using System.Windows.Forms;
 
 namespace laboratoriPizzeriaCampusExpress
 {
-    public partial class MainForm : Form
+    public partial class Pizza : Form
     {
         // Colecciones principales: FIFO para pedidos, LIFO para bitácora
         private Queue<string> colaPedidos = new Queue<string>();
         private Stack<string> pilaBitacora = new Stack<string>();
+        private Queue<string> pedidospremiun = new Queue<string>();
+        
 
-        public MainForm()
+        public Pizza()
         {
             InitializeComponent();
             ActualizarUI();
@@ -118,6 +120,11 @@ namespace laboratoriPizzeriaCampusExpress
                 lstPedidos.Items.Add(p);
             if (colaPedidos.Count == 0)
                 lstPedidos.Items.Add("(Sin pedidos pendientes)");
+            
+                        foreach (string p in pedidospremiun)
+                lstPedidosPREMIUN.Items.Add(p);
+            if (colaPedidos.Count == 0)
+                lstPedidos.Items.Add("(Sin pedidos pendientes)");
 
             // Mostrar bitácora (pila)
             foreach (string accion in pilaBitacora)
@@ -128,6 +135,29 @@ namespace laboratoriPizzeriaCampusExpress
             // Actualizar contador
             lblContador.Text = string.Format("Pedidos: {0} | Bitácora: {1}",
                 colaPedidos.Count, pilaBitacora.Count);
+        }
+        
+        void btnpremiunpedidos(object sender, EventArgs e)
+        {
+        	  string cliente = txtCliente.Text.Trim();
+
+            // Validar entrada
+            if (cliente == "")
+            {
+                lblEstado.Text = string.Format("⚠️ Debe ingresar un nombre de cliente.");
+                return;
+            }
+
+            // Agregar a la cola
+            pedidospremiun.Enqueue(cliente);
+
+            // Registrar en la pila
+            pilaBitacora.Push(string.Format("PEDIDO: {0}", cliente));
+
+            // Limpiar campo y actualizar
+            txtCliente.Clear();
+            lblEstado.Text = string.Format("✅ Pedido registrado para {0}", cliente);
+            ActualizarUI();
         }
     }
 }
